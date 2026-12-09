@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-182320-F0AE-KimotoWakayamaOddAperyCongruence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every odd prime $p$ and positive integers $m,n,s$ with $s\\le mp$ and $s\\le mp^{n-1}$, write $A_s(j)=\\widetilde J_{2s+1}(j)$ for the normalized odd-weight Apéry-like numbers. Does the common denominator $p^{2s+1}A_s(mp)$ differ from zero, with the two ratios congruent modulo $p^n$ and the right-hand ratio nonzero modulo $p^n$?\n\n$$\n\\frac{p^{(2s+1)n}A_s(mp^n)}{p^{2s+1}A_s(mp)}\n\\equiv \\frac{p^{(2s+1)(n-1)}A_s(mp^{n-1})}{p^{2s+1}A_s(mp)}\n\\not\\equiv 0 \\pmod{p^n}.\n$$",
+          "title": "Kimoto–Wakayama Conjecture 3.6 on odd-weight normalized Apéry-like congruences (odd primes)",
+          "value": "The conjecture asks how normalization affects prime-power congruences at odd weights and whether the resulting residue persists without vanishing at consecutive prime-power indices."
+        },
+        "zh": {
+          "statement": "对每个奇素数 $p$ 和满足 $s\\le mp$、$s\\le mp^{n-1}$ 的正整数 $m,n,s$，记 $A_s(j)=\\widetilde J_{2s+1}(j)$ 为奇权规范化类阿佩里数。问公共分母 $p^{2s+1}A_s(mp)$ 是否非零，且两个比值是否模 $p^n$ 同余、右侧比值是否模 $p^n$ 非零。\n\n$$\n\\frac{p^{(2s+1)n}A_s(mp^n)}{p^{2s+1}A_s(mp)}\n\\equiv \\frac{p^{(2s+1)(n-1)}A_s(mp^{n-1})}{p^{2s+1}A_s(mp)}\n\\not\\equiv 0 \\pmod{p^n}.\n$$",
+          "title": "Kimoto–Wakayama 猜想 3.6 的奇权规范化类阿佩里数同余（奇素数）",
+          "value": "该猜想研究规范化如何影响奇权类阿佩里数在素数幂模数下的同余，以及相邻素数幂指标的比值是否保持同一非零剩余类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kazufumi Kimoto",
+          "Masato Wakayama"
+        ],
+        "locator": "§3.5, p. 25, Conjecture 3.6, first displayed congruence (odd weight). The target uses the odd-prime convention stated on the same page.",
+        "path": "README.md",
+        "prior_credit": "Kimoto and Wakayama proposed the odd-weight ratio congruence and its nonvanishing clause. Their Theorem 3.10 proves an even-weight congruence before division, and their Remark 3.5 poses the corresponding odd-weight congruence before division for 1 ≤ m < p² as a separate conjecture.",
+        "revision": "66778ffb1f8bd7047dc53bb354b94466c00140f5",
+        "sha256": "352159d0022796170492e6229b3595daff42a374451f5849591403f14e8f7319"
+      },
+      "state": "preparing",
+      "target_digest": "bd8829611c5fe7a9353034b0d21736e586d57787bfab1813ec4cee69cc3bad48"
+    }
+  }
 }
