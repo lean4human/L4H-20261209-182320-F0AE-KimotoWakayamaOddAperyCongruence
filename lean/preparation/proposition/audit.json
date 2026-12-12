@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The exponent index may equal one. In that case its predecessor is zero and the second bound becomes the bound by the multiplier.",
+      "clause": "quantifiers-and-index-bounds",
+      "conclusion": "The entire conjunction is required for every admissible choice of prime and indices.",
+      "definitions": "Natural primality together with exclusion of two is equivalent to odd primality, since two is the only even prime.",
+      "dependencies": "The bound on the predecessor index uses natural-number subtraction, which agrees with ordinary predecessor on the positive exponent index.",
+      "hypotheses": "The two order premises constrain the weight index by the denominator index and the predecessor numerator index, respectively.",
+      "nonvacuity": "Prime three with all three indices one satisfies positivity and both lower bounds.",
+      "quantifiers": "The target universally quantifies over natural primes and three natural indices. Positivity recovers the positive integers of the source.",
+      "scope_and_credit": "Kimoto and Wakayama state both bounds in Conjecture 3.6. The odd-prime qualification in the title follows the convention appearing just after Remark 3.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the recursion returns its initialized row. At index one the stated multiplier gives two thirds.",
+      "clause": "weight-one-initial-value-and-update",
+      "conclusion": "The initial value is one. The ratio of consecutive terms of the closed form gives exactly the multiplier in the target branch.",
+      "definitions": "The paper writes the normalized weight-one value as two to the index times its factorial divided by the odd double factorial.",
+      "dependencies": "The update relies on the source weight-one formula on page 23 and on the initialized row of the natural-number recursion.",
+      "hypotheses": "The step applies starting at index one, where the previous index exists and the odd denominator is positive.",
+      "nonvacuity": "Both the initial row and weight-one update give rational values for all natural indices, including index one.",
+      "quantifiers": "The sequence definition takes nonnegative weight and sequence indices. This clause follows the weight-zero index for every sequence index.",
+      "scope_and_credit": "This is the weight-one odd sequence defined by Kimoto and Wakayama in Section 3.4 and used as the lower-weight input to their recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The separate weight-one branch still runs at index one, where its rational value is two thirds.",
+      "clause": "higher-odd-weight-initial-values",
+      "conclusion": "The higher odd weights all start at zero. At sequence index one the value is one at weight three and zero for higher odd weights.",
+      "definitions": "Weight index one represents weight three. Weight indices two and above represent odd weights of at least five.",
+      "dependencies": "These values are the odd-weight entries of the initial-value table in Section 3.4, page 23.",
+      "hypotheses": "The initialized row is used at sequence index zero, and the special first transition is used at sequence index one.",
+      "nonvacuity": "Weight indices one and two in row one exhibit both outcomes of the higher-weight first-transition branch.",
+      "quantifiers": "Every positive weight index gets the specified row-zero and row-one initial value.",
+      "scope_and_credit": "The two authors give initial values for both parities. The frozen sequence uses the odd entries of that table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index two the earlier rows are one and zero. At weight index one the lower-weight term uses the weight-one row.",
+      "clause": "higher-odd-weight-recurrence",
+      "conclusion": "Solving Equation 3.22 yields a positive coefficient on the immediately preceding row, a negative coefficient on the row before it, and the positive lower-weight term.",
+      "definitions": "At the transition associated with the predecessor of the new index, the two stored rows are the previous two sequence rows.",
+      "dependencies": "The target casts the index to the rationals before computing the polynomial factors and the division.",
+      "hypotheses": "The branch follows the weight-one and first-index cases, so both earlier rows and the preceding weight index are available.",
+      "nonvacuity": "Weight index one and sequence index two meet the branch conditions. The rational divisor is strictly positive at every such index.",
+      "quantifiers": "The recurrence branch covers every positive weight index and every sequence index at least two.",
+      "scope_and_credit": "Equation 3.22 is due to Kimoto and Wakayama. Subtracting two from the odd weight corresponds to taking the predecessor of the weight index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal rational arguments are congruent, since zero for the numerator and one for the denominator witness the equality.",
+      "clause": "rational-congruence",
+      "conclusion": "The witness equation clears the denominator. Multiplication in the rationals allows either order for the left-hand factors.",
+      "definitions": "Rational prime-power congruence means the difference belongs to the given prime power times the localization of the integers at the prime.",
+      "dependencies": "Remark 3.5 uses rational prime-adic order. The witness relation presents its associated congruence without using a separate valuation API.",
+      "hypotheses": "The witness denominator is indivisible by the prime, so it represents an admissible denominator in the localization.",
+      "nonvacuity": "The pair consisting of numerator zero and denominator one gives an admissible instance at each odd prime.",
+      "quantifiers": "The relation takes two rational arguments. It existentially quantifies over the integer numerator and denominator witnesses.",
+      "scope_and_credit": "The manuscript gives a rational formulation of the modulo notation appearing in the conjecture from Kimoto and Wakayama.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For exponent index one the right numerator uses the original multiplier index. A zero common denominator would give a zero right ratio under Lean division and would contradict the noncongruence.",
+      "clause": "odd-weight-ratios-and-nonvanishing",
+      "conclusion": "The first two ratios use consecutive prime-power indices and their corresponding weight exponents. The right ratio must also be noncongruent to zero modulo the same prime power.",
+      "definitions": "The odd weight is twice the weight index plus one. Both expressions divide by the same prime power times the sequence value at the multiplier times the prime.",
+      "dependencies": "The conjunction uses the rational recursion and the witness definition of congruence. Reflexivity at zero explains why explicitly requiring a defined common denominator preserves the ratio obligation.",
+      "hypotheses": "The common denominator uses the same admissible index already constrained by the first bound. Its nonvanishing appears in the conclusion.",
+      "nonvacuity": "The admissible example with prime three and all three indices one retains every obligation. Remark 3.3 also gives nonzero sequence values on the boundary where the index equals the weight index.",
+      "quantifiers": "The conclusions apply to the entire universal domain of the target, including both boundary equalities allowed in the index bounds.",
+      "scope_and_credit": "The first display of Conjecture 3.6 is a separate assertion by the original authors. Theorem 3.10 and Remark 3.5 address congruences before division.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f87c113e9939e20c22a5373669381f05e7ff87a39fe99194654cd8442a9cb826",
+  "repository": "lean4human/L4H-20261209-182320-F0AE-KimotoWakayamaOddAperyCongruence",
+  "reviewer_operation": "site-review-Fag8SDi4cP26rEa4HoLrq9uv65svGA280PQv5n5l23k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source is Kimoto and Wakayama’s December 2019 arXiv version, Section 3.5, page 25. The target preserves the complete first display of Conjecture 3.6 in the explicitly titled odd-prime scope, covering both index bounds, both ratios, and noncongruence of the right ratio to zero. The manuscript records the recurrence and the initial values from Section 3.4, pages 22 and 23. Lean expresses the common denominator condition required for the paper’s fractions to be defined. The paper’s even-weight second display and its further conjecture before division have separate mathematical statements.",
+  "source_digest": "352159d0022796170492e6229b3595daff42a374451f5849591403f14e8f7319",
+  "target_id": "proposition"
+}

@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every odd prime $p$ and positive integers $m,n,s$ with $s\\le mp$ and $s\\le mp^{n-1}$",
+      "id": "quantifiers-and-index-bounds",
+      "lean_fragment": "∀ p : ℕ, p.Prime → p ≠ 2 → ∀ m n s : ℕ,\n    0 < m → 0 < n → 0 < s → s ≤ m * p → s ≤ m * p ^ (n - 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $s,j\\in\\mathbb{Z}_{\\ge 0}$, define $A_s(j)\\in\\mathbb{Q}$ by the following initial values and recurrences. Set $A_0(0)=1$ and $A_0(j)=\\frac{2j}{2j+1}A_0(j-1)$ for $j\\ge 1$.",
+      "id": "weight-one-initial-value-and-update",
+      "lean_fragment": "(fun _ => 0, fun t => if t = 0 then 1 else 0)\n    (fun k rows =>\n      let index : ℚ := ((k + 1 : ℕ) : ℚ)\n      (rows.2, fun t =>\n        if t = 0 then\n          2 * index / (2 * index + 1) * rows.2 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $s\\ge 1$, set $A_s(0)=0$, $A_1(1)=1$, and $A_s(1)=0$ for $s\\ge 2$.",
+      "id": "higher-odd-weight-initial-values",
+      "lean_fragment": "(fun _ => 0, fun t => if t = 0 then 1 else 0)\n    (fun k rows =>\n      let index : ℚ := ((k + 1 : ℕ) : ℚ)\n      (rows.2, fun t =>\n        if t = 0 then\n          2 * index / (2 * index + 1) * rows.2 0\n        else if k = 0 then\n          if t = 1 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $s\\ge 1$ and $j\\ge 2$, use (3.22).\n\n$$\n4j^2 A_s(j) - (8j^2-8j+3)A_s(j-1) + 4(j-1)^2 A_s(j-2) = 4A_{s-1}(j-1).\n$$",
+      "id": "higher-odd-weight-recurrence",
+      "lean_fragment": "else\n          ((8 * index ^ 2 - 8 * index + 3) * rows.2 t -\n            4 * (k : ℚ) ^ 2 * rows.1 t + 4 * rows.2 (t - 1)) /\n            (4 * index ^ 2))) j).2 s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $x,y\\in\\mathbb{Q}$, $x\\equiv y\\pmod{p^n}$ means there are $a,b\\in\\mathbb{Z}$ with $p\\nmid b$ and $b(x-y)=p^n a$.",
+      "id": "rational-congruence",
+      "lean_fragment": "def KimotoWakayamaOdd.RatCongr (p n : ℕ) (x y : ℚ) : Prop :=\n  ∃ a b : ℤ, ¬ (p : ℤ) ∣ b ∧ (x - y) * (b : ℚ) = (p : ℚ) ^ n * (a : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "write $A_s(j)=\\widetilde J_{2s+1}(j)$ for the normalized odd-weight Apéry-like numbers. Does the common denominator $p^{2s+1}A_s(mp)$ differ from zero, with the two ratios congruent modulo $p^n$ and the right-hand ratio nonzero modulo $p^n$?\n\n$$\n\\frac{p^{(2s+1)n}A_s(mp^n)}{p^{2s+1}A_s(mp)}\n\\equiv \\frac{p^{(2s+1)(n-1)}A_s(mp^{n-1})}{p^{2s+1}A_s(mp)}\n\\not\\equiv 0 \\pmod{p^n}.\n$$",
+      "id": "odd-weight-ratios-and-nonvanishing",
+      "lean_fragment": "let weight := 2 * s + 1\n    let denominator := (p : ℚ) ^ weight * KimotoWakayamaOdd.normalizedOdd s (m * p)\n    let leftRatio :=\n      (p : ℚ) ^ (weight * n) * KimotoWakayamaOdd.normalizedOdd s (m * p ^ n) / denominator\n    let rightRatio :=\n      (p : ℚ) ^ (weight * (n - 1)) *\n        KimotoWakayamaOdd.normalizedOdd s (m * p ^ (n - 1)) / denominator\n    denominator ≠ 0 ∧\n      KimotoWakayamaOdd.RatCongr p n leftRatio rightRatio ∧\n      ¬ KimotoWakayamaOdd.RatCongr p n rightRatio 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-66778ffb1f8bd7047dc53bb354b94466c00140f5",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture asks whether, for odd primes and positive indices satisfying both lower bounds, the common denominator is nonzero, the normalized ratios are congruent modulo the indicated prime power, and the right ratio is nonzero modulo that same prime power.",
+      "credit": "Kazufumi Kimoto and Masato Wakayama posed the odd-weight congruence in the first display of Conjecture Three point Six. Their Theorem Three point Ten proves the even-weight congruence before division. Their later remark conjectures the odd-weight version before division for positive multipliers below the square of the prime.",
+      "motivation": "The authors drew on numerical patterns, known congruences for the normalized weight-two sequence and modularity of its generating function. They conjectured a relation at consecutive prime-power indices for higher odd weights.",
+      "statement": "For every odd prime $p$ and positive integers $m,n,s$ with $s\\le mp$ and $s\\le mp^{n-1}$, write $A_s(j)=\\widetilde J_{2s+1}(j)$ for the normalized odd-weight Apéry-like numbers. Does the common denominator $p^{2s+1}A_s(mp)$ differ from zero, with the two ratios congruent modulo $p^n$ and the right-hand ratio nonzero modulo $p^n$?\n\n$$\n\\frac{p^{(2s+1)n}A_s(mp^n)}{p^{2s+1}A_s(mp)}\n\\equiv \\frac{p^{(2s+1)(n-1)}A_s(mp^{n-1})}{p^{2s+1}A_s(mp)}\n\\not\\equiv 0 \\pmod{p^n}.\n$$",
+      "title": "Kimoto–Wakayama Conjecture 3.6 on odd-weight normalized Apéry-like congruences (odd primes)"
+    },
+    "zh": {
+      "contribution": "猜想询问在奇素数和满足两条下界的正整数指标下，公共分母是否非零、两个规范化比值是否同余，以及右侧比值在同一素数幂模数下是否非零。",
+      "credit": "Kazufumi Kimoto 与 Masato Wakayama 在猜想三点六的第一式提出奇权比值同余。两位作者在定理三点十证明偶权未除分母的同余，并在后续注中对小于素数平方的正整数乘子提出奇权未除分母的同余猜想。",
+      "motivation": "作者根据数值实验、权二规范化序列已知的同余及其生成函数的模性，提出高奇权类阿佩里数在相邻素数幂指标处的同余猜想。",
+      "statement": "对每个奇素数 $p$ 和满足 $s\\le mp$、$s\\le mp^{n-1}$ 的正整数 $m,n,s$，记 $A_s(j)=\\widetilde J_{2s+1}(j)$ 为奇权规范化类阿佩里数。问公共分母 $p^{2s+1}A_s(mp)$ 是否非零，且两个比值是否模 $p^n$ 同余、右侧比值是否模 $p^n$ 非零。\n\n$$\n\\frac{p^{(2s+1)n}A_s(mp^n)}{p^{2s+1}A_s(mp)}\n\\equiv \\frac{p^{(2s+1)(n-1)}A_s(mp^{n-1})}{p^{2s+1}A_s(mp)}\n\\not\\equiv 0 \\pmod{p^n}.\n$$",
+      "title": "Kimoto–Wakayama 猜想 3.6 的奇权规范化类阿佩里数同余（奇素数）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-182320-F0AE-KimotoWakayamaOddAperyCongruence",
+  "review_scope": {
+    "boundary_cases": "For exponent index one the predecessor exponent is zero. Weight one and indices zero and one supply the sequence recursion bases. The shared denominator guard expresses when the source ratios are defined.",
+    "correspondence": {
+      "conclusion": "The Lean proposition requires a nonzero common denominator, equality of the residues of the two ratios, and noncongruence of the right ratio to zero.",
+      "correspondence": "The natural-number recursion stores consecutive index rows of rational values. Rearranging the source recurrence gives its update, and integer witnesses give the rational congruence relation.",
+      "definitions": "Section 3.4 gives the weight-one formula, initial values and the inhomogeneous recurrence. Rational congruence expresses divisibility of the difference by the prime power in the localization at the prime.",
+      "hypotheses": "The declared scope is odd primes. The positive multiplier, exponent index and weight index obey the two lower bounds written in the first display.",
+      "reviewer": "site-review-Fag8SDi4cP26rEa4HoLrq9uv65svGA280PQv5n5l23k",
+      "scope": "The target covers the first display under the odd-prime convention recorded just after Remark 3.4. The sibling even-weight display and the separate un-divided congruence in Remark 3.5 have their own source anchors.",
+      "source_statement": "The first display of Conjecture 3.6 asks for a congruence of odd-weight normalized Apéry-like ratios and for their common residue to be nonzero."
+    },
+    "dependencies": "The source uses the three-term relation and the weight-one closed form. The Lean target imports Mathlib for elementary arithmetic and primality and provides its own sequence and congruence definitions.",
+    "domains": "Lean uses natural numbers for the prime and indices, rational numbers for sequence values and ratios, and integers for the two witnesses to rational congruence.",
+    "nonvacuity": "Prime three with multiplier, exponent index and weight index all one meets both index bounds. The source also gives nonzero diagonal sequence values in Remark 3.3.",
+    "preparer": "site-publication-66778ffb1f8bd7047dc53bb354b94466c00140f5",
+    "reviewer": "site-review-Fag8SDi4cP26rEa4HoLrq9uv65svGA280PQv5n5l23k",
+    "source_sha256": "352159d0022796170492e6229b3595daff42a374451f5849591403f14e8f7319",
+    "target_digest": "bd8829611c5fe7a9353034b0d21736e586d57787bfab1813ec4cee69cc3bad48"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kazufumi Kimoto",
+      "Masato Wakayama"
+    ],
+    "locator": "§3.5, p. 25, Conjecture 3.6, first displayed congruence (odd weight). The target uses the odd-prime convention stated on the same page.",
+    "path": "README.md",
+    "prior_credit": "Kimoto and Wakayama proposed the odd-weight ratio congruence and its nonvanishing clause. Their Theorem 3.10 proves an even-weight congruence before division, and their Remark 3.5 poses the corresponding odd-weight congruence before division for 1 ≤ m < p² as a separate conjecture.",
+    "revision": "66778ffb1f8bd7047dc53bb354b94466c00140f5",
+    "sha256": "352159d0022796170492e6229b3595daff42a374451f5849591403f14e8f7319"
+  },
+  "source_digest": "352159d0022796170492e6229b3595daff42a374451f5849591403f14e8f7319",
+  "sources": {
+    "README.md": {
+      "sha256": "352159d0022796170492e6229b3595daff42a374451f5849591403f14e8f7319"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Tactic.NormNum\n\ndef KimotoWakayamaOdd.normalizedOdd (s j : ℕ) : ℚ :=\n  (Nat.rec (motive := fun _ => (ℕ → ℚ) × (ℕ → ℚ))\n    (fun _ => 0, fun t => if t = 0 then 1 else 0)\n    (fun k rows =>\n      let index : ℚ := ((k + 1 : ℕ) : ℚ)\n      (rows.2, fun t =>\n        if t = 0 then\n          2 * index / (2 * index + 1) * rows.2 0\n        else if k = 0 then\n          if t = 1 then 1 else 0\n        else\n          ((8 * index ^ 2 - 8 * index + 3) * rows.2 t -\n            4 * (k : ℚ) ^ 2 * rows.1 t + 4 * rows.2 (t - 1)) /\n            (4 * index ^ 2))) j).2 s\n\ndef KimotoWakayamaOdd.RatCongr (p n : ℕ) (x y : ℚ) : Prop :=\n  ∃ a b : ℤ, ¬ (p : ℤ) ∣ b ∧ (x - y) * (b : ℚ) = (p : ℚ) ^ n * (a : ℚ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → p ≠ 2 → ∀ m n s : ℕ,\n    0 < m → 0 < n → 0 < s → s ≤ m * p → s ≤ m * p ^ (n - 1) →\n    let weight := 2 * s + 1\n    let denominator := (p : ℚ) ^ weight * KimotoWakayamaOdd.normalizedOdd s (m * p)\n    let leftRatio :=\n      (p : ℚ) ^ (weight * n) * KimotoWakayamaOdd.normalizedOdd s (m * p ^ n) / denominator\n    let rightRatio :=\n      (p : ℚ) ^ (weight * (n - 1)) *\n        KimotoWakayamaOdd.normalizedOdd s (m * p ^ (n - 1)) / denominator\n    denominator ≠ 0 ∧\n      KimotoWakayamaOdd.RatCongr p n leftRatio rightRatio ∧\n      ¬ KimotoWakayamaOdd.RatCongr p n rightRatio 0\n",
+    "state": "preparing",
+    "target_digest": "bd8829611c5fe7a9353034b0d21736e586d57787bfab1813ec4cee69cc3bad48"
+  },
+  "target_id": "proposition"
+}
