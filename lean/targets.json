@@ -24,6 +24,30 @@
           "value": "该猜想研究规范化如何影响奇权类阿佩里数在素数幂模数下的同余，以及相邻素数幂指标的比值是否保持同一非零剩余类。"
         }
       },
+      "review": {
+        "boundary_cases": "For exponent index one the predecessor exponent is zero. Weight one and indices zero and one supply the sequence recursion bases. The shared denominator guard expresses when the source ratios are defined.",
+        "correspondence": {
+          "conclusion": "The Lean proposition requires a nonzero common denominator, equality of the residues of the two ratios, and noncongruence of the right ratio to zero.",
+          "correspondence": "The natural-number recursion stores consecutive index rows of rational values. Rearranging the source recurrence gives its update, and integer witnesses give the rational congruence relation.",
+          "definitions": "Section 3.4 gives the weight-one formula, initial values and the inhomogeneous recurrence. Rational congruence expresses divisibility of the difference by the prime power in the localization at the prime.",
+          "hypotheses": "The declared scope is odd primes. The positive multiplier, exponent index and weight index obey the two lower bounds written in the first display.",
+          "reviewer": "site-review-Fag8SDi4cP26rEa4HoLrq9uv65svGA280PQv5n5l23k",
+          "scope": "The target covers the first display under the odd-prime convention recorded just after Remark 3.4. The sibling even-weight display and the separate un-divided congruence in Remark 3.5 have their own source anchors.",
+          "source_statement": "The first display of Conjecture 3.6 asks for a congruence of odd-weight normalized Apéry-like ratios and for their common residue to be nonzero."
+        },
+        "dependencies": "The source uses the three-term relation and the weight-one closed form. The Lean target imports Mathlib for elementary arithmetic and primality and provides its own sequence and congruence definitions.",
+        "domains": "Lean uses natural numbers for the prime and indices, rational numbers for sequence values and ratios, and integers for the two witnesses to rational congruence.",
+        "evidence": {
+          "audit_sha256": "7ad1a2dc9c92526ec6b4bbd1fe72551daa8c0f90270bbf98b4fae05c747cc62a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f87c113e9939e20c22a5373669381f05e7ff87a39fe99194654cd8442a9cb826"
+        },
+        "nonvacuity": "Prime three with multiplier, exponent index and weight index all one meets both index bounds. The source also gives nonzero diagonal sequence values in Remark 3.3.",
+        "preparer": "site-publication-66778ffb1f8bd7047dc53bb354b94466c00140f5",
+        "reviewer": "site-review-Fag8SDi4cP26rEa4HoLrq9uv65svGA280PQv5n5l23k",
+        "source_sha256": "352159d0022796170492e6229b3595daff42a374451f5849591403f14e8f7319",
+        "target_digest": "bd8829611c5fe7a9353034b0d21736e586d57787bfab1813ec4cee69cc3bad48"
+      },
       "source": {
         "authors": [
           "Kazufumi Kimoto",
@@ -35,7 +59,7 @@
         "revision": "66778ffb1f8bd7047dc53bb354b94466c00140f5",
         "sha256": "352159d0022796170492e6229b3595daff42a374451f5849591403f14e8f7319"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bd8829611c5fe7a9353034b0d21736e586d57787bfab1813ec4cee69cc3bad48"
     }
   }
