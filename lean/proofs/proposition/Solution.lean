@@ -89,7 +89,7 @@ theorem OddWeight.values :
     norm_num
   exact ⟨v4, v12⟩
 
-theorem wishpool_solution : ¬ wishpool_target_prop := by
+theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro claim
   have h := (claim 3 (by decide) (by decide) 4 1 1
     (by decide) (by decide) (by decide) (by decide) (by decide)).2.1
